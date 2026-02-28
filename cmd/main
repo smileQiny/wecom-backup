@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+APP_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
+DOCKER_DIR="$APP_ROOT/docker"
+COMPOSE_FILE="$DOCKER_DIR/docker-compose.yml"
+PROJECT_NAME="${TRIM_APP_ID:-wecom_backup}"
+SERVICE_NAME="wecom-backup"
+
+compose() {
+  if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+    docker compose -f "$COMPOSE_FILE" --project-name "$PROJECT_NAME" "$@"
+    return
+  fi
+
+  if command -v docker-compose >/dev/null 2>&1; then
+    docker-compose -f "$COMPOSE_FILE" -p "$PROJECT_NAME" "$@"
+    return
+  fi
+
+  echo "docker compose is not available" >&2
+  return 127
+}
+
+ensure_env_file() {
+  if [[ ! -f "$DOCKER_DIR/.env" ]]; then
+    cp "$DOCKER_DIR/.env.example" "$DOCKER_DIR/.env"
+    echo "created $DOCKER_DIR/.env from template" >&2
+  fi
+}
+
+start() {
+  ensure_env_file
+  compose up -d --build
+}
+
+stop() {
+  compose down
+}
+
+status() {
+  local running_services
+  running_services="$(compose ps --status running --services 2>/dev/null || true)"
+
+  if echo "$running_services" | grep -qx "$SERVICE_NAME"; then
+    exit 0
+  fi
+
+  exit 3
+}
+
+restart() {
+  stop || true
+  start
+}
+
+logs() {
+  compose logs -f --tail=200
+}
+
+usage() {
+  cat <<USAGE
+Usage: $0 <start|stop|status|restart|logs>
+USAGE
+  exit 2
+}
+
+ACTION="${1:-}"
+case "$ACTION" in
+  start)
+    start
+    ;;
+  stop)
+    stop
+    ;;
+  status)
+    status
+    ;;
+  restart)
+    restart
+    ;;
+  logs)
+    logs
+    ;;
+  *)
+    usage
+    ;;
+esac

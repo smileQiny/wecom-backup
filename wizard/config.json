@@ -1,0 +1,33 @@
+{
+  "title": "企业微信备份配置",
+  "description": "调整同步策略、回调密钥与保留策略。",
+  "fields": [
+    {
+      "id": "CALLBACK_TOKEN",
+      "label": "回调Token",
+      "type": "text",
+      "required": false
+    },
+    {
+      "id": "CALLBACK_AES_KEY",
+      "label": "回调EncodingAESKey",
+      "type": "password",
+      "required": false,
+      "sensitive": true
+    },
+    {
+      "id": "RETENTION_DAYS",
+      "label": "备份保留天数",
+      "type": "number",
+      "required": true,
+      "default": 365
+    },
+    {
+      "id": "ENABLE_FILE_BACKUP",
+      "label": "启用文件备份",
+      "type": "boolean",
+      "required": true,
+      "default": true
+    }
+  ]
+}

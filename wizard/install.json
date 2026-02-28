@@ -1,0 +1,33 @@
+{
+  "title": "初始化企业微信备份应用",
+  "description": "首次安装时填写基础信息，后续可在配置向导修改。",
+  "fields": [
+    {
+      "id": "CORP_ID",
+      "label": "企业ID",
+      "type": "text",
+      "required": true,
+      "placeholder": "wwxxxxxxxxxxxxxxxx"
+    },
+    {
+      "id": "AGENT_ID",
+      "label": "应用AgentId",
+      "type": "text",
+      "required": true
+    },
+    {
+      "id": "SECRET",
+      "label": "应用Secret",
+      "type": "password",
+      "required": true,
+      "sensitive": true
+    },
+    {
+      "id": "SYNC_INTERVAL_MINUTES",
+      "label": "增量同步周期（分钟）",
+      "type": "number",
+      "required": true,
+      "default": 5
+    }
+  ]
+}

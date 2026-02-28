@@ -1,0 +1,25 @@
+# FlyNio app manifest (scaffold)
+# NOTE: Please align exact field schema with your current fnpack version.
+
+id: com.qiny.wecom-backup
+name: 企业微信备份与同步
+version: 0.1.0
+source: thirdparty
+os_min_version: 1.0.0
+architecture:
+  - amd64
+  - arm64
+
+entry:
+  type: web
+  path: /
+  port: 18080
+
+healthcheck:
+  type: http
+  path: /healthz
+  port: 18080
+  interval_seconds: 30
+
+dependencies:
+  install_dep_apps: []

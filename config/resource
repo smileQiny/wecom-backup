@@ -1,0 +1,12 @@
+# FlyNio resource scaffold
+
+data_share:
+  - id: backup_raw
+    name: 企业微信原始备份
+    path: ./data/backups/raw
+  - id: backup_export
+    name: 企业微信导出文件
+    path: ./data/backups/export
+
+docker_project:
+  compose_file: ./docker/docker-compose.yml

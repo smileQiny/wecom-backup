@@ -1,0 +1,9 @@
+# FlyNio privilege scaffold
+# Keep least privilege by default; escalate only when required.
+
+run_as: app
+allow_root: false
+network: true
+host_pid: false
+host_ipc: false
+host_network: false
